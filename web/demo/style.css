@@ -1,0 +1,770 @@
+:root {
+  --bg: #f6f4ef;
+  --panel: #ffffff;
+  --ink: #1e232a;
+  --muted: #5b6472;
+  --line: #d9d5cc;
+  --accent: #2f6f6a;
+  --accent-ink: #ffffff;
+  --ok: #2f7a4a;
+  --warn: #a35a12;
+  --bad: #a33a2a;
+  --room: #efeae0;
+  --rug: #e4dccd;
+  --sofa: #b9ac95;
+  --sofa-back: #a3957c;
+  --cab: #2f6f6a;
+  --cab-off: #9aa3ad;
+  --ghost: #9aa3ad;
+  --focus: #b3740c;
+  --ring: rgba(47, 111, 106, 0.55);
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(30, 35, 42, 0.06), 0 8px 24px rgba(30, 35, 42, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171b;
+    --panel: #1d2228;
+    --ink: #e9ecef;
+    --muted: #a3adb9;
+    --line: #333b45;
+    --accent: #59b8af;
+    --accent-ink: #0c1413;
+    --ok: #66c78a;
+    --warn: #e0a45a;
+    --bad: #e2837a;
+    --room: #232a31;
+    --rug: #2a323b;
+    --sofa: #465160;
+    --sofa-back: #3b4553;
+    --cab: #59b8af;
+    --cab-off: #66707c;
+    --ghost: #66707c;
+    --focus: #f0b452;
+    --ring: rgba(89, 184, 175, 0.55);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(14px, 3.5vw, 36px);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-bottom: 0.5em;
+}
+
+.head h1 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+  flex: none;
+}
+
+.head-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .head {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.lede {
+  font-size: 1rem;
+  max-width: 62ch;
+  margin: 0;
+}
+
+.privacy {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 56ch;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(14px, 2.6vw, 22px);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.35em;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 10px 0 0;
+}
+
+/* The room plan is the main element of the page. */
+.stage-card {
+  padding: clamp(10px, 2vw, 18px);
+}
+
+.stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 2px 6px 8px;
+}
+
+.stage-head h2 {
+  margin: 0;
+}
+
+.stage-head .status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.plan-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--room);
+  border: 1px solid var(--line);
+  /* The page still scrolls when a finger lands on the floor; drags start on a node. */
+  touch-action: pan-y;
+}
+
+#plan {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.under-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.lfe-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.floor {
+  fill: var(--room);
+}
+
+.plan-wall {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+.plan-grid line {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.1;
+}
+
+.rug {
+  fill: var(--rug);
+  opacity: 0.85;
+}
+
+.sofa-back {
+  fill: var(--sofa-back);
+}
+
+.sofa-seat {
+  fill: var(--sofa);
+}
+
+.sofa line {
+  stroke: var(--sofa-back);
+  stroke-width: 2;
+}
+
+.sofa-arm {
+  fill: var(--sofa-back);
+}
+
+.tv rect:first-child {
+  fill: var(--ink);
+  opacity: 0.75;
+}
+
+.tv-screen {
+  fill: var(--ink);
+}
+
+.rings .ring {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  pointer-events: none;
+}
+
+.node {
+  cursor: grab;
+  touch-action: none;
+}
+
+.node:active {
+  cursor: grabbing;
+}
+
+.node .hit {
+  fill: transparent;
+}
+
+.node .focus-ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.node:focus-visible {
+  outline: none;
+}
+
+.node:focus-visible .focus-ring {
+  stroke: var(--focus);
+}
+
+.node.sp .cabinet {
+  fill: var(--cab);
+  stroke: var(--panel);
+  stroke-width: 2.5;
+}
+
+.node.sp .cone {
+  fill: var(--panel);
+  opacity: 0.92;
+}
+
+.node.sp .cone-inner,
+.node.sp .tweeter {
+  fill: var(--cab);
+}
+
+.node.sp .unplug-slash {
+  stroke: var(--bad);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.node.sp.off .cabinet {
+  fill: var(--cab-off);
+}
+
+.node.sp.off .cone,
+.node.sp.off .cone-inner,
+.node.sp.off .tweeter {
+  fill: var(--room);
+}
+
+.node.sp.off .unplug-slash {
+  opacity: 1;
+}
+
+.node.phone .phone-body {
+  fill: var(--ink);
+}
+
+.node.phone .phone-screen {
+  fill: var(--room);
+}
+
+.node.phone .phone-dot {
+  fill: var(--ink);
+}
+
+.pulse-line {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.pulse-dot {
+  fill: var(--accent);
+  pointer-events: none;
+}
+
+.labels .label {
+  pointer-events: none;
+}
+
+.labels .label-bg {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.labels .label text {
+  fill: var(--ink);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.labels .label .line-2 {
+  font-weight: 500;
+  fill: var(--muted);
+}
+
+.labels .label.missing .label-bg {
+  fill: var(--bad);
+  stroke: var(--bad);
+}
+
+.labels .label.missing text {
+  fill: #ffffff;
+}
+
+.labels .label.missing .line-2 {
+  fill: #ffffff;
+}
+
+.labels .label.far .label-bg {
+  stroke: var(--warn);
+  stroke-width: 1.5;
+}
+
+.labels .label.far .line-2 {
+  fill: var(--warn);
+  font-weight: 600;
+}
+
+.labels .label.waiting text {
+  fill: var(--muted);
+}
+
+.labels .label.active .label-bg {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+.legend {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.phone {
+  background: var(--ink);
+}
+
+.dot.speaker {
+  background: var(--accent);
+}
+
+.dot.off {
+  background: var(--ghost);
+}
+
+.dot.ring {
+  background: transparent;
+  border: 2px dashed var(--accent);
+}
+
+.stage-card .hint {
+  padding: 0 4px;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2.5vw, 20px);
+  align-items: start;
+}
+
+.side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 2.5vw, 20px);
+  align-content: start;
+  min-width: 0;
+}
+
+/* From 1000 px the table and settings sit to the right of the plan, and the
+   whole plan fits a 1280 x 800 window without scrolling. */
+@media (min-width: 1000px) {
+  main {
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+  .sim-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  .stage-card {
+    max-width: 620px;
+  }
+}
+
+@media (max-width: 999px) {
+  .side {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 820px) {
+  .side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+button.primary,
+button.ghost {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid transparent;
+}
+
+button.primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button.ghost:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* On phones the plain true-distance column is left to the plan, and the
+   cells are tighter so the table fits without widening the page. */
+@media (max-width: 560px) {
+  th.col-true,
+  td.col-true {
+    display: none;
+  }
+  th,
+  td {
+    padding: 6px 5px;
+  }
+  .results-card .table-wrap {
+    overflow-x: visible;
+  }
+  .results-card table {
+    font-size: 0.92rem;
+  }
+}
+
+/* Beside the plan the card is narrow: tighter cells keep the level in view. */
+@media (min-width: 1000px) {
+  th,
+  td {
+    padding: 7px 5px;
+  }
+  .results-card table {
+    font-size: 0.92rem;
+  }
+  .results-card th {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1099px) {
+  th,
+  td {
+    padding: 7px 3px;
+  }
+  .results-card table {
+    font-size: 0.86rem;
+  }
+}
+
+/* Narrow phones: let long cells wrap and keep the table inside the card. */
+@media (max-width: 400px) {
+  th,
+  td {
+    white-space: normal;
+    padding: 6px 4px;
+  }
+  .results-card table {
+    font-size: 0.86rem;
+  }
+  .results-card th {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+td.speaker {
+  font-weight: 700;
+}
+
+td.missing {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+td.found.ok,
+td.error.ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+td.found.warn,
+td.error.warn {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+td.found.missing {
+  color: var(--bad);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -12px -4px;
+  cursor: pointer;
+}
+
+.switch {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 24px;
+  background: var(--line);
+  position: relative;
+  cursor: pointer;
+  border: 0;
+  flex: none;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--panel);
+  transition: transform 120ms ease;
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::after {
+  transform: translateX(16px);
+}
+
+.summary {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.controls-card {
+  display: grid;
+  gap: 16px;
+}
+
+.controls-card h2,
+.controls-card .hint {
+  margin: 0;
+}
+
+.control label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+
+.warning {
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pulse-line,
+  .pulse-dot {
+    display: none;
+  }
+}
