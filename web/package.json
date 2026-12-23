@@ -6,11 +6,11 @@
   "author": "Daniel Gutierrez",
   "repository": {
     "type": "git",
-    "url": "https://github.com/danguez4065-oss/roomcheck.git"
+    "url": "https://github.com/dan-gutierrez/roomcheck.git"
   },
-  "homepage": "https://github.com/danguez4065-oss/roomcheck#readme",
+  "homepage": "https://github.com/dan-gutierrez/roomcheck#readme",
   "bugs": {
-    "url": "https://github.com/danguez4065-oss/roomcheck/issues"
+    "url": "https://github.com/dan-gutierrez/roomcheck/issues"
   },
   "type": "module",
   "sideEffects": false,

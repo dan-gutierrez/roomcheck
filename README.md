@@ -21,7 +21,7 @@ There is a Swift package and a TypeScript port that runs in a browser with no ru
 Swift (macOS 14 or later, Swift 5.9 or later): add this package to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/danguez4065-oss/roomcheck.git", from: "0.1.0")
+.package(url: "https://github.com/dan-gutierrez/roomcheck.git", from: "0.1.0")
 ```
 
 TypeScript, in `web/`:
