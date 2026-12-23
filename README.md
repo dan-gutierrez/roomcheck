@@ -2,6 +2,8 @@
 
 RoomCheck finds each surround speaker's distance, level and timing from one phone recording of test sweeps, and says which speakers are missing.
 
+**[Try it in your browser](https://dan-gutierrez.github.io/roomcheck/)**
+
 ![demo](docs/demo.png)
 
 ## What it does
@@ -34,6 +36,8 @@ npm run build
 
 `npm run build` writes the library to `web/dist/` and the demo page to `web/site/`.
 
+RoomCheck is not published on npm, so `import ... from 'roomcheck'` works only after building from a clone as above, for example by importing the built `web/dist/roomcheck.js`.
+
 ## Run the demo
 
 ```sh
@@ -65,7 +69,7 @@ print(metres)
 ## Example: TypeScript
 
 ```ts
-import { FIVE_ONE, createSequence, analyze, distancesM } from 'roomcheck'
+import { FIVE_ONE, createSequence, analyze, distancesM } from './web/dist/roomcheck.js'
 
 const seq = createSequence(FIVE_ONE, 'standard')!
 const recording: Float32Array = await recordTheRoom()   // mono at seq.sampleRate

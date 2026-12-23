@@ -108,6 +108,22 @@ main {
   margin: 0;
 }
 
+/* Small, quiet link to the source, in the header beside the privacy note. */
+.source {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.source a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.source a:hover {
+  color: var(--ink);
+}
+
 .tabs {
   display: flex;
   gap: 6px;
@@ -141,7 +157,8 @@ main {
 
 button:focus-visible,
 input:focus-visible,
-[tabindex]:focus-visible {
+[tabindex]:focus-visible,
+.source a:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
